@@ -1,18 +1,8 @@
-# Render deployment configuration
-# Docs: https://render.com/docs/blueprint-spec
-
 services:
   - type: web
     name: hermes-kanban-api
-    env: php
+    runtime: docker
     plan: free
-    buildCommand: |
-      composer install --no-dev --optimize-autoloader
-      php artisan config:cache
-      php artisan route:cache
-      php artisan view:cache
-      php artisan migrate --force
-    startCommand: php artisan serve --host=0.0.0.0 --port=$PORT
     envVars:
       - key: APP_ENV
         value: production
@@ -44,8 +34,6 @@ services:
         fromDatabase:
           name: hermes-kanban-db
           property: password
-      - key: CORS_ALLOWED_ORIGINS
-        value: "*"
     healthCheckPath: /up
 
 databases:
